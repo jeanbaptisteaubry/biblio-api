@@ -1,0 +1,31 @@
+services:
+  db:
+    image: mysql:latest
+    container_name: APISymfony
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: APISymfony_BDD
+      MYSQL_USER: APISymfony_root
+      MYSQL_PASSWORD: H5-xHj+Bv3dM
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql-init:/docker-entrypoint-initdb.d
+
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin_APISymfony_BDD
+    restart: always
+    environment:
+      PMA_HOST: db
+      PMA_USER: root
+      PMA_PASSWORD: root
+    ports:
+      - "8090:80"
+    depends_on:
+      - db
+volumes:
+  db_data:
